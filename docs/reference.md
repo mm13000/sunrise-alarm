@@ -119,3 +119,24 @@ I should open the downloaded library file in Altium, copy the component/footprin
 - **Check total cost at MOQ:** A 100-pack at $0.0575/ea ($5.75 total) is cheaper than buying 8 individual screws at $0.74/ea.
 - **Standoffs:** `Hardware, Fasteners, Accessories > Board Spacers, Standoffs` — filter `Hex Standoff` (wrench flats) or `Round Standoff` (cheaper), `Threaded`, `Female, Female`, `Screw, Thread Size`, and `Between Board Height` (include standard metric heights like `10–12 mm` if flexible).
 - **Screws:** `Hardware, Fasteners, Accessories > Screws, Bolts` — filter `Machine Screw`, `Thread Size`, `Screw Head Type`, `Drive Type`, and `Length - Below Head`.
+
+## Board-mount DC-DC switching regulators (3-SIP) & decoupling capacitors
+
+### Linear vs. 3-SIP Switching Regulators ("7805 Replacements")
+- **SIP (Single In-line Package):** All pins sit in a single straight row on standard `2.54 mm` (`0.1"`) pitch for easy through-hole soldering. Standard 3-SIP pinout matches the classic 7805 (`Pin 1: +Vin`, `Pin 2: GND`, `Pin 3: +Vout`)—always verify on the datasheet, especially for right-angle variants.
+- **Why switching over linear:** Linear regulators (like a 7805 or the Arduino Nano's onboard regulator at 24V) burn excess voltage as heat (`~21%` efficiency for `24V -> 5V`, wasting `~1.9 W` at `100 mA`). A 3-SIP switching (buck) regulator encapsulates the controller IC, MOSFET, inductor, and fixed feedback network in one potted block, achieving `~90–96.5%` efficiency (`<0.1 W` heat at `100 mA`).
+- **Why cheap adjustable buck modules fail on 24V:** Generic hobbyist modules often have `25V`-rated capacitors or `28V`-max ICs that degrade from hot-plug inductive voltage spikes (`35–40V+` when plugging in a 24V barrel jack), plus trimmer potentiometers that drift/oxidize over time. Industrial fixed-output 3-SIP modules (XP Power, RECOM, Murata, Traco Power, Bel Power) rated to `≥36V` avoid these failure modes.
+
+### Arduino Nano Powering Trade-Off (`5V` Pin vs. `VIN` Pin)
+- **5V Regulator → Nano `5V` pin:** Highest overall efficiency (bypasses onboard linear regulator), but do *not* plug in USB-C while external power is live without an isolation jumper/diode.
+- **9V Regulator → Nano `VIN` pin:** Foolproof for plugging in USB-C anytime (the Nano's onboard power-switching circuit handles USB + `VIN` safely), and dropping `9V -> 5V` at `~50–100 mA` only dissipates `~0.2–0.4 W` on the Nano.
+
+### Input Protection & Star Grounding
+- **Input/Output Capacitors:** Always check the regulator datasheet's *Typical Application* circuit. Placing a `50V`-rated aluminum electrolytic capacitor (`10–47 µF`) across `VIN` and `GND` right next to the regulator uses the capacitor's natural ESR to damp 24V hot-plug ringing.
+- **Electrolytic Lifetime Rule of Thumb:** Rated life (e.g., `1000 hrs @ 105°C`) roughly doubles for every `10°C` drop in operating temperature—so a `105°C`-rated cap running at room temperature (`~25–30°C`) lasts `15+` years. Always observe polarity (`+` to supply rail, `-` striped side to `GND`).
+- **Optional TVS Diode:** A unidirectional through-hole TVS diode (e.g., `P6KE30A`) across `24V` and `GND` at the input barrel jack provides extra surge clamping below `36V`.
+- **Star Grounding (PCB Layout):** High-current PWM loads (like LED strips via a MOSFET) and low-current logic (regulator, MCU, I2C peripherals) share the same `GND` net in the schematic, but should be routed as separate return paths meeting at the input power jack `GND` pad so PWM switching current doesn't cause ground bounce on I2C lines.
+
+### DigiKey Search Tips
+- **3-SIP Switching Regulators:** Start in `Power Supplies - Board Mount > DC DC Converters` (not `PMIC - Voltage Regulators`). Filter `In Stock`, `Active`, exclude `Marketplace Products`, `Type` = `Non-Isolated PoL Module` + `Linear Regulator Replacement` + `High Voltage - Non-Isolated Module` (exclude `Isolated Module`), `Number of Outputs` = `1`, `Mounting Type` = `Through Hole` (and `Right Angle` if needed), `Package / Case` = `3-SIP` / `3-SIP Module`, `Voltage - Input (Max)` ≥ `36V`, `Voltage - Input (Min)` ≤ `11V` (for 12V compatibility), and target `Voltage - Output 1` (`5V` or `9V`).
+- **Electrolytic Capacitors:** `Capacitors > Aluminum Electrolytic Capacitors` — filter `In Stock`, `Active`, exclude `Marketplace Products`, `Through Hole`, `Radial, Can`, `Voltage - Rated` = `50 V`, `Operating Temperature` = `105°C` max, and `Height - Seated (Max)` to clear enclosure standoffs.

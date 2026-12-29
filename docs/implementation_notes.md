@@ -26,7 +26,7 @@ Move the project from a two-layer soldered protoboard (bulky, fragile) to a PCB 
 - Order PCB, solder components, test, etc.
 
 ## Things I still need to look into / decide on:
-- **Power Supply:** Should I power the Arduino Nano from the 12–24V LED strip power supply so a separate 5V USB-C cable isn't required? *(Previously tried a small adjustable buck converter module, but it burned out over time. Would need a reliable, well-rated step-down regulator if revisited.)*
+- *(Decided — Single Power Supply)* Powering the Arduino Nano from the 12–24V LED strip supply via an industrial 3-SIP 9V switching regulator (`XP Power RBT05W24S09`) feeding the Nano's `VIN` pin, with `Panasonic EEA-GA1H100H` `10 µF / 50V` input/output capacitors.
 
 
 ## Ideas for future improvements
@@ -37,7 +37,7 @@ Move the project from a two-layer soldered protoboard (bulky, fragile) to a PCB 
 - **Refined Button Long-Press Acceleration:** Adjust button handling so it waits slightly longer before entering "continuous" increment/decrement mode on a long press, and increments faster once engaged. Disable continuous mode on binary toggles (e.g., turning the screen on/off).
 
 ### Hardware:
-- **Single Power Supply (Buck Converter):** Power the Arduino Nano from the 12–24V LED strip power supply so a separate 5V USB-C cable isn't required. *(Previously tried a small adjustable buck converter module, but it burned out over time—will need a reliable, well-rated step-down regulator if revisited.)*
+- **Input Surge Protection (Optional):** Add a through-hole unidirectional TVS diode (e.g., `P6KE30A`) across `24V` and `GND` near the input barrel jack if board space permits.
 
 
 ---
@@ -56,7 +56,9 @@ All components will be hand-soldered, so they must be through-hole or larger foo
 | **MOSFET (PWM control)** | Likely IRLB8748 (by Infineon), 30V 78–92A | RFP30N06LE (by ON Semiconductor), 60V 30A | Already have both in kit; but the RFP30N06LE supports higher voltage (`docs/datasheets/RFP30N06LE.pdf`). |
 | **Barrel Jacks** | 2.1mm ID, 5.5mm OD | No change | Standard hobbyist low-voltage barrel connector; matches my current power supply and LED strip plugs. |
 | **LED Power Supply** | 24V 1.5A output | No change | Of course this is always dependent on the LED strip being used. |
-| **Arduino Power Supply** | 5V USB-C | No change | Currently separate from LED power supply (see section above on ideas for future improvements). |
+| **Arduino Power Supply** | 5V USB-C | Single 12–24V supply via 9V regulator → Nano `VIN` | Eliminates separate USB-C power cable while keeping USB-C safe to plug in anytime for firmware updates. |
+| **9V Switching Regulator** | none | [XP Power RBT05W24S09](https://www.digikey.com/en/products/detail/xp-power/RBT05W24S09/26667108) (DigiKey: `1470-RBT05W24S09-ND`) | 11–36V in, 9V 500 mA out, 3-SIP through-hole, 10.2 mm tall, 96.5% eff, 7–14M hrs MTBF, continuous SCP (~$2.39). |
+| **Regulator Capacitors (`C1`, `C2`)** | none | [Panasonic EEA-GA1H100H](https://www.digikey.com/en/products/detail/panasonic-industry/EEA-GA1H100H/2513345) (DigiKey: `P15843CT-ND`) | 10 µF, 50V radial through-hole aluminum electrolytic, 7.0 mm tall, 2.50 mm lead spacing, 105°C (~$0.38 ea; ordering 4 for spares). |
 | **Standoffs** | none | [Essentra 15TSP055](https://www.digikey.com/en/products/detail/essentra-components/15TSP055/11638031) (DigiKey: `145-15TSP055-ND`) | 0.438" (11.13mm) long, 0.188" OD, round nylon #2-56 female-female (~$0.51 ea / $0.39 @ 10). [Digikey search](https://www.digikey.com/en/products/filter/board-spacers-standoffs/582?s=N4IgjCBcoEwJxVAYygMwIYBsDOBTANCAPZQDaIAzACwBsNFMIAuoQA4AuUIAyuwE4BLAHYBzEAF9CYABwVEIFJAw4CxMpQCsVKjAiEKcaQAYYNEISpGA7EaobmbTpB79hYySCtUI0BWix4hCSQ5DAMYGaEYbr2LCAcXLyCohJSNFbS8orKgWohIN4yRhBxCc5Jbqngsgi%2B2QGqweQUNmBWCPo2FNId4BRypU4uye5ShrXI-ipB6kbMHgC0jHVQ-ACujeqxixN%2BkOub%2BSXiJ0A) |
 | **Screws** | none | [Essentra 010256B025](https://www.digikey.com/en/products/detail/essentra-components/010256B025/10242109) (DigiKey: `RPC7501-ND`) | 1/4" (0.250") below-head length, #2-56 nylon binding head, slotted drive (~$0.11 ea, Qty 1). [Digikey search](https://www.digikey.com/en/products/filter/screws-bolts/572?s=N4IgjCBcpgTB0QGMoDMCGAbAzgUwDQgD2UA2uAMwUgC6hADgC5QgDKjATgJYB2A5iAC%2BhMAA5qiFJAw4CxMiAoB2AAyiArADZaDZpDadeA4SCUAWUVFBSZeQiUjkwmlRQh0QTFu278hIgE5RAKtkNCw7eUcQFVoTAFpYUKlOAFc5B3J1OMJ4kMkoNIyFd0EyoA) |
 | **Female header sockets** | not sure | 8.5mm length plastic body | Combined with standard 2.54mm plastic body of male spacer pins this makes ~11mm total standoff distance of PCB to breakout boards. [Digikey search](https://www.digikey.com/en/products/filter/headers-receptacles-female-sockets/315?s=N4IgjCBcoEwBxVAYygMwIYBsDOBTANCAPZQDaIAzAKzUAMA7CALqEAOALlCAMrsBOASwB2AcxABfQgDYAnIhApIGHAWJkQAFjBg4MxixAcuvQaImE4CaArRY8hEpHLwwW2iEJ6qYCszadIHn5hMUkQKl15RWV7NSdNWipaWhg-QwCg01DCMHoZd2tou1VHcj0YKTSjQJMQ83AZSMLbFQd1dyYwmFowVOalYrb4sFoKWgQc2ikaD3BxyyqM2rMunqtkFtjShopInJld-X9jYJXCGFy%2BjYHWuPIIA2qQADkAVwBbXEEUMIBaK5skH4rxK6iozHEXXUqFw7ywuAABAALXDoAAmX2wEKAA) / [Digikey 6 pin](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC061LFBN-RC/810145) / [Digikey 8 pin](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC081LFBN-RC/810147) / [Digikey 15 pin](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC151LFBN-RC/810153) |
@@ -79,6 +81,10 @@ All components will be hand-soldered, so they must be through-hole or larger foo
     - Use **captured 3D-printed plungers** (flanged cap dropped into case from inside).
     - **Centered contact nub:** The black push plate only protrudes **0.75 mm** above the 6.2×6.2 mm housing (7.45 mm total height). Add a **~2.0–2.5 mm diameter, ≥1.0 mm tall nub** on the underside of the plunger so it presses *only* the actuator and clears the housing through the full ~0.7 mm stroke.
     - **Guide sleeve & PCB support:** Keep the plunger guide sleeve **≥3–4 mm tall** with **0.2–0.3 mm radial clearance** to prevent tilting/binding, and add a 3D-printed support rib/standoff underneath the PCB behind the buttons so the board doesn't flex.
+- **Single Power Supply (`XP Power RBT05W24S09` + `Panasonic EEA-GA1H100H`):**
+  - **Why 9V → Nano `VIN` (vs. 5V → `5V` pin):** Feeding `9V` into `VIN` lets the Nano's onboard power-switching circuit safely handle USB-C being plugged in while 24V is live. At `~50–100 mA` total logic load (Nano + RTC + OLED), the onboard regulator only dissipates `~0.2–0.4 W`.
+  - **Why `RBT05W24S09` ($2.39):** Industrial-grade epoxy-potted 3-SIP switching regulator (`11–36V` input covers both 12V and 24V LED strips with transient headroom, `500 mA` output gives 5× current margin, `90–96.5%` efficiency, `7–14M hrs` MTBF, continuous short-circuit protection with auto-recovery, EN62368-1 approved, `10.2 mm` height fits cleanly inside the `11.13 mm` underside standoff envelope).
+  - **Why `EEA-GA1H100H` ($0.38) for both `C1` & `C2`:** Matches the datasheet's *Typical Application* (`4.7–10 µF` input cap `C1` to damp 24V barrel-jack hot-plug spikes + `4.7 µF` output cap `C2` for ripple smoothing). Using the same `10 µF, 50V, 105°C` Panasonic electrolytic for both simplifies the BOM, fits easily at `7.0 mm` tall, and has a 15+ year effective lifespan at room temperature.
 - **Standoffs & Screws (`Essentra 15TSP055` + `010256B025`):**
   - **Why `#2-56` for 2.5 mm holes:** `#2-56` (2.18 mm OD) clears 2.5 mm PCB mounting holes cleanly, whereas `M2.5` (~2.45–2.50 mm OD) risks binding in exact 2.5 mm plated-through holes.
   - **Why molded round nylon (`15TSP055`):** Matches the ~11 mm (`0.438"`) stack height of the 8.5 mm female headers + 2.54 mm male pin spacer, provides electrical insulation, and costs ~$0.39–$0.51 ea (vs. ~$1.49–$1.87 for machined nylon hex standoffs). Round body is easy to hold by hand/pliers at low PCB torque.
@@ -101,7 +107,8 @@ RTC orientation: Mount the Adafruit 3013 RTC **flipped (IC-side facing the PCB, 
 
 
 ### Schematic / wiring
-- **Common Ground:** Connect `GND` across all subsystems (Arduino, RTC, OLED, LED power supply ground, MOSFET source/pull-down resistor, and buttons).
+- **Common Ground:** Connect `GND` across all subsystems (Arduino, RTC, OLED, 9V regulator, LED power supply ground, MOSFET source/pull-down resistor, and buttons).
+- **9V Power Supply (`RBT05W24S09` + `C1`/`C2`):** Wire `Pin 1 (+Vin)` to `24V`, `Pin 2 (GND)` to `GND`, and `Pin 3 (+Vout)` to Arduino Nano `VIN`. Place `C1` (`10 µF, 50V`) across `Pin 1` & `Pin 2` and `C2` (`10 µF, 50V`) across `Pin 3` & `Pin 2` as close to the regulator as possible. **Observe polarity:** `+` lead to `+24V`/`+9V`, `-` (striped) lead to `GND`.
 - **MOSFET Gate Pull-Down Resistor ($10\text{ k}\Omega$):** Place a $10\text{ k}\Omega$ resistor between MOSFET Gate and Source/GND to keep the MOSFET firmly off while the Arduino Nano boots and its pins float (prevents the LED strip from flashing at full brightness on power-up).
 - **MOSFET Gate Series Resistor ($220\text{--}330\ \Omega$):** Place a $220\text{--}330\ \Omega$ resistor in series between the Arduino PWM output pin and the MOSFET Gate to limit sharp capacitive current spikes on PWM edges.
 - **Buttons via `INPUT_PULLUP`:** Wire pushbuttons between digital input pins (`D2–D12` or `A0–A5`, excluding `D13`, `A6`, `A7`) and `GND`. The next firmware/hardware iteration will use the ATmega328P's internal $20\text{--}50\text{ k}\Omega$ pull-up resistors (`INPUT_PULLUP`, pin normally `HIGH`, goes `LOW` when pressed). This eliminates external pull-down resistors on each button!
@@ -109,7 +116,8 @@ RTC orientation: Mount the Adafruit 3013 RTC **flipped (IC-side facing the PCB, 
 - **I2C Bus (`A4` / `A5`):** Route `A4` (`SDA`) and `A5` (`SCL`) to both the DS3231 RTC and SSD1306 OLED.
 
 ### Footprint / PCB layout
-- **Verify Pinouts Against Datasheets:** Double-check all downloaded symbols/footprints against datasheets—especially **Gate / Drain / Source** pin numbers on the `RFP30N06LE` MOSFET.
+- **Verify Pinouts Against Datasheets:** Double-check all downloaded symbols/footprints against datasheets—especially **Gate / Drain / Source** on the `RFP30N06LE` MOSFET and **Pin 1 (`+Vin`) / Pin 2 (`GND`) / Pin 3 (`+Vout`)** on the `RBT05W24S09` regulator.
+- **Star Grounding (LED PWM vs. Logic Ground):** Route the high-current LED return path (`RFP30N06LE MOSFET Source → 24V Barrel Jack GND`) with a short, wide trace, and connect the low-current logic ground (`RBT05W24S09` / Arduino / RTC / OLED) to the barrel jack `GND` separately so PWM switching noise doesn't couple into the I2C bus.
 - **Slotted Holes for Barrel Jacks:** Ensure the barrel jack footprint uses **slotted holes** (`Slot` hole type in Altium) for its flat blade pins rather than round holes. Verify the slot dimensions against the datasheet or caliper measurements.
 - **Barrel Jack Overhang:** Consider placing the barrel jacks along the board edge with **1–2mm of overhang** off the side of the PCB for clean mating through the thickness of the 3D printed enclosure. Consider that this might cause difficulties with inserting the soldered/assembled PCB into the enclosure.
 
