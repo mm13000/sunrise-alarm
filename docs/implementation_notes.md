@@ -26,9 +26,7 @@ Move the project from a two-layer soldered protoboard (bulky, fragile) to a PCB 
 - Order PCB, solder components, test, etc.
 
 ## Things I still need to look into / decide on:
-- **Buttons:** Should I use the same two-pin push buttons, or switch to a different tactile button type for better feel/look? Or should I make the 3D case have "button covers" that move to push the buttons (though this could be easily breakable)?
 - **Power Supply:** Should I power the Arduino Nano from the 12–24V LED strip power supply so a separate 5V USB-C cable isn't required? *(Previously tried a small adjustable buck converter module, but it burned out over time. Would need a reliable, well-rated step-down regulator if revisited.)*
-- 
 
 
 ## Ideas for future improvements
@@ -54,7 +52,7 @@ All components will be hand-soldered, so they must be through-hole or larger foo
 | **Microcontroller** | Arduino Nano w/ ATmega328P (*not* "old bootloader") | No change | |
 | **Real-Time Clock (RTC)** | DS3231 w/ generic HW-084 board (LIR2032 battery) | [DS3231 w/ Adafruit 3013 board](https://www.adafruit.com/product/3013) (CR1220 battery) | Adafruit's board is significantly more compact than generic version. Yay! |
 | **Screen** | Generic 0.91" 128x32 OLED | [Adafruit 0.91" 128x32 OLED (4440)](https://www.adafruit.com/product/4440) | Both use SSD1306 driver; switching to Adafruit gives official 3D CAD models. |
-| **Buttons** | Standard two-pin push buttons | No change |  |
+| **Buttons** | Standard two-pin push buttons | [Panasonic EVQ-P0D07K](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EVQ-P0D07K/503179) (DigiKey: `P10844S-ND`) | 130 gf, 1M cycles, 7.45mm tall, through-hole vertical snap-action w/ over-travel. Plan to buy pack of 10 (~$2.93 + $4.99 USPS shipping). |
 | **MOSFET (PWM control)** | Likely IRLB8748 (by Infineon), 30V 78–92A | RFP30N06LE (by ON Semiconductor), 60V 30A | Already have both in kit; but the RFP30N06LE supports higher voltage (`docs/datasheets/RFP30N06LE.pdf`). |
 | **Barrel Jacks** | 2.1mm ID, 5.5mm OD | No change | Standard hobbyist low-voltage barrel connector; matches my current power supply and LED strip plugs. |
 | **LED Power Supply** | 24V 1.5A output | No change | Of course this is always dependent on the LED strip being used. |
@@ -72,6 +70,14 @@ All components will be hand-soldered, so they must be through-hole or larger foo
   - **Current Rating:** Standard barrel jacks are rated around 2–2.5A. If upgrading to a 12V 3A LED strip later, upgrade to high-current barrel jacks.
 - **Screen Upgrade Trade-off:**
   - I considered upgrading to a larger [Adafruit 0.96" 128x64 OLED](https://www.adafruit.com/product/326). Enclosure size isn't an issue, but a 128x64 display requires a 1024-byte memory buffer, which is half of the Arduino Nano's 2048 bytes of SRAM. Sticking with 128x32 for now. If I want to upgrade in the future, probably need to upgrade the microcontroller. Worth looking into probably (or at least interesting/fun to research).
+- **Buttons (`Panasonic EVQ-P0D07K` + 3D-Printed Plungers):**
+  - **Why this switch:** Vertical snap-action switch (designed for mouse buttons / long-hour use) with 130 gf actuation force, 1M-cycle life, crisp click, and **over-travel** (0.5 mm pre-travel + ≥0.2 mm over-travel). Over-travel feels much nicer for rapid pressing or holding down (e.g., menu scrolling) and absorbs 3D-printed Z-axis tolerance errors far better than standard 0.25 mm tact switches.
+  - **Soldering caution:** Unsealed switch---avoid flooding the leads with liquid flux so flux doesn't wick inside and cause flaky contacts.
+  - **Alternatives if revisiting later:** E-Switch `TL6100AF160QP` (160 gf) or `TL6100AF130QP` (130 gf) (~$0.99–$1.15 ea)..
+  - **3D-Printed Plunger / Enclosure Design:**
+    - Use **captured 3D-printed plungers** (flanged cap dropped into case from inside).
+    - **Centered contact nub:** The black push plate only protrudes **0.75 mm** above the 6.2×6.2 mm housing (7.45 mm total height). Add a **~2.0–2.5 mm diameter, ≥1.0 mm tall nub** on the underside of the plunger so it presses *only* the actuator and clears the housing through the full ~0.7 mm stroke.
+    - **Guide sleeve & PCB support:** Keep the plunger guide sleeve **≥3–4 mm tall** with **0.2–0.3 mm radial clearance** to prevent tilting/binding, and add a 3D-printed support rib/standoff underneath the PCB behind the buttons so the board doesn't flex.
 
 ---
 

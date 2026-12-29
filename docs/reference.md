@@ -63,3 +63,33 @@ I should open the downloaded library file in Altium, copy the component/footprin
 | `A0 – A5` | • Analog Input <br> • Digital I/O (`INPUT_PULLUP`) <br> • Pin Change Interrupts (`PCINT`) | Identical to `D2–D12` for digital I/O and `PCINT` when not needed for ADC reads. |
 | `A4`, `A5` | Hardware I2C Bus (`A4` = `SDA`, `A5` = `SCL`) | Dedicated Two-Wire (I2C) communication pins for RTC and OLED modules. |
 | `A6`, `A7` | Analog Input ONLY | Have no digital input buffers and can't be used for `digitalRead()`, `INPUT_PULLUP` buttons, or `digitalWrite()`. |
+
+## PCB push buttons & 3D-printed enclosures
+
+### Switch types & trade-offs
+
+| Switch Type | Typical Cost | Feel & Sound | Travel | Cycle Life | Notes / Best Use |
+|:---|:---|:---|:---|:---|:---|
+| **Standard Tactile ("Tact")** (6×6 mm, metal dome) | $0.02–$0.30 | Crisp, sharp click, loud | ~0.25 mm | 50k–1M | General UI, reset. Very tight Z-tolerance in 3D-printed cases. |
+| **Silicone / Soft-Touch Tact** ("Silent Tact") | $0.10–$0.50 | Muted, damped, soft bump | 0.4–1.0 mm | 100k–1M+ | Quiet devices, holding down, forgiving of 3D-print tolerances. |
+| **Vertical Snap-Action / Mouse Microswitch** (e.g., Panasonic `EVQ-P0`, Omron `D2FC`) | $0.20–$0.60 | Ultra-crisp, light/snappy | 0.5–0.7 mm (w/ over-travel) | 1M–20M+ | Best for rapid pressing, holding down, and longevity. |
+| **Bare Metal Snap Domes** (taped onto PCB pads) | $0.01–$0.05 | Very crisp, zero wobble | 0.2–0.3 mm | 1M–5M | Ultra-thin devices; requires ENIG (gold) PCB finish. |
+| **Low-Profile Mechanical** (e.g., Kailh Choc) | $0.30–$0.60 | Linear, tactile, or clicky | ~3.0 mm | 50M+ | Premium feel, frequent tapping, larger footprint. |
+
+### Key specs & reliability considerations
+- **Actuation Force:** `60–100 gf` is very light (effortless rapid clicks, watch for accidental triggers from heavy caps); `120–160 gf` is the sweet spot for handheld/desktop UI; `250+ gf` is heavy (good for power/reset, fatiguing to hold down).
+- **Travel & Over-Travel:** Standard 0.25 mm travel is roughly 1–2 3D-printed layer heights, making Z-axis tolerance stack-up tricky. Switches with ≥0.5 mm travel or **over-travel** (extra give past the click point) feel nicer and absorb 3D-print tolerances much better.
+- **Why buttons get flaky ("mash at an angle" failure):** Usually caused by **solder flux wicking inside** unsealed switches during assembly or **contact oxidation** on silver-plated domes over time. For harsh environments or wash-cleaning, look for **IP67 process-sealed** switches (e.g., E-Switch `TL6100`, C&K `KSC`) or **gold-plated contacts**.
+- **Short vs. Long Stem:** Prefer **short stems** under 3D-printed plungers—tall stems act as lever arms that torque and bind if pressed off-center, and leave less room for a plunger guide sleeve. Only use long stems to clear tall neighboring components or large PCB-to-case gaps.
+
+### DigiKey search tips
+- **Category:** Start in `Product Index > Switches > Tactile Switches` (not `Pushbutton Switches`, which is mostly panel-mount/industrial).
+- **Useful Filters:** `In Stock`, exclude `Marketplace Products`, `Active`, `SPST-NO`, `Top Actuated`, `Through Hole` (stronger mechanically) or `Surface Mount`, `Operating Force` (`100gf–200gf`), and `Packaging` (`Bulk`, `Tube`, `Cut Tape`, `Bag`).
+- **Actuator Material / Travel Gotcha:** DigiKey doesn't have top-level filters for silicone actuators or travel distance—use "Search Within Results" (`soft`, `silicone`, `silent`) or filter by `Ingress Protection = IP67` as a proxy, then verify on the product detail page.
+
+### 3D-printed enclosure button architectures
+- **Captured 3D-Printed Plunger (Best all-rounder):** A separate printed cap with a bottom flange dropped into the case from the inside. No flex fatigue, works in PLA, zero added spring force. Leave **0.2–0.3 mm radial clearance** and make the guide sleeve **≥3–4 mm tall** so it moves strictly vertically without tilting/binding.
+- **Commercial Snap-On Caps:** Many 6×6 mm switches (e.g., Omron `B3F`) accept cheap injection-molded caps. Smooth feel, no wobble, but limited to standard shapes/heights.
+- **3D-Printed Cantilever (Living Hinge):** Single-piece, no rattle, but **avoid PLA** (PLA creeps/sags permanently under stress—use PETG/ABS/Nylon). Also adds plastic spring stiffness to the switch force and requires tight Z-tolerances.
+- **TPU Membrane Overlay:** Great soft-touch feel and dust/splash protection, zero rattle, but requires TPU tuning so it doesn't over-dampen the click.
+- **PCB Support:** Always put a 3D-printed support rib or standoff directly underneath the button area so the PCB doesn't flex when pressed (prevents mushy feel and cracked solder joints).
