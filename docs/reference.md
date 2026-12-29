@@ -93,3 +93,26 @@ I should open the downloaded library file in Altium, copy the component/footprin
 - **3D-Printed Cantilever (Living Hinge):** Single-piece, no rattle, but **avoid PLA** (PLA creeps/sags permanently under stress—use PETG/ABS/Nylon). Also adds plastic spring stiffness to the switch force and requires tight Z-tolerances.
 - **TPU Membrane Overlay:** Great soft-touch feel and dust/splash protection, zero rattle, but requires TPU tuning so it doesn't over-dampen the click.
 - **PCB Support:** Always put a 3D-printed support rib or standoff directly underneath the button area so the PCB doesn't flex when pressed (prevents mushy feel and cracked solder joints).
+
+## PCB mounting hardware (standoffs, screws & sourcing)
+
+### Sourcing & cost trade-offs (DigiKey vs. McMaster-Carr)
+- **Bundling on DigiKey:** DigiKey is an authorized distributor for **Adafruit** (Perma-Proto boards, breakout boards) and stocks PCB hardware from **RAF Electronic Hardware**, **Essentra Components**, **Keystone Electronics**, **Würth Elektronik**, and **Harwin**. Bundling small hardware quantities with a DigiKey order avoids paying shipping twice.
+- **McMaster-Carr shipping:** No flat-rate or free-shipping tier—charges actual negotiated carrier rates (typically **$10–$15** UPS Ground for small hardware boxes, usually next-day). Watch out for **split-warehouse shipments** (two separate shipping charges if cart items aren't at the same regional warehouse) and long stock (>36"–44").
+- **Why some nylon standoffs cost ~$1.50–$1.90 each:** Low-volume imperial combos (e.g., `#2-56` × `7/16"` nylon hex from RAF/McMaster) are **screw-machined** from solid bar stock and individually tapped. Cheaper alternatives:
+  - **Injection-molded nylon** (e.g., Essentra `14HTSP` hex / `15TSP` round series): ~$0.40–$0.70 each.
+  - **Unthreaded nylon spacer + long screw/nut:** ~$0.15–$0.30 each.
+  - **Metal standoffs** (aluminum/brass): ~$0.40–$0.65 each (durable threads, but electrically conductive—verify trace clearance around mounting holes).
+  - **Metric M2.5/M3 nylon kits:** High-volume injection-molded kits run ~$10–$15 for 150–400+ pieces (~$0.03–$0.05 each).
+
+### Hole clearance, screw length & head selection
+- **2.5 mm PCB mounting holes:** **`M2`** (2.0 mm OD) and **`#2-56`** (2.18 mm OD) clear a 2.5 mm hole cleanly. **`M2.5`** (~2.45–2.50 mm OD) is a tight/risky fit in an exact 2.5 mm plated-through hole and may bind unless the hole is ~2.6–2.7 mm.
+- **Length math (don't bottom out):** Filter by **`Length - Below Head`**, *not* `Length - Overall` (which includes head height). For screws entering both ends of a female-female standoff, keep `top penetration + bottom penetration < standoff length` (e.g., two `1/4"` screws through `1.6 mm` / `0.062"` PCBs penetrate `0.188"` each = `0.376"`, safely clearing a `0.438"` standoff).
+- **Head & drive types:** Use **`Pan`** or **`Binding`** heads (flat underside seats cleanly on a PCB; avoid `Flat`/countersunk). Prefer **`Phillips`** over **`Slotted`** to avoid screwdriver slip on PCBs, though slotted nylon screws are manageable at low PCB torque.
+- **Torque caution:** Metal screws will easily strip soft nylon standoff threads—stop as soon as the head seats snugly.
+
+### DigiKey search tips
+- **Always apply:** `In Stock`, exclude `Marketplace Products` (avoids separate third-party shipping), and `Active`. Enter your target quantity and sort by **Unit Price (Low → High)**.
+- **Check total cost at MOQ:** A 100-pack at $0.0575/ea ($5.75 total) is cheaper than buying 8 individual screws at $0.74/ea.
+- **Standoffs:** `Hardware, Fasteners, Accessories > Board Spacers, Standoffs` — filter `Hex Standoff` (wrench flats) or `Round Standoff` (cheaper), `Threaded`, `Female, Female`, `Screw, Thread Size`, and `Between Board Height` (include standard metric heights like `10–12 mm` if flexible).
+- **Screws:** `Hardware, Fasteners, Accessories > Screws, Bolts` — filter `Machine Screw`, `Thread Size`, `Screw Head Type`, `Drive Type`, and `Length - Below Head`.
