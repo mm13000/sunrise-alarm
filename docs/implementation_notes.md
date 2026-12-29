@@ -74,7 +74,7 @@ All components will be hand-soldered, so they must be through-hole or larger foo
 - **Buttons (`Panasonic EVQ-P0D07K` + 3D-Printed Plungers):**
   - **Why this switch:** Vertical snap-action switch (designed for mouse buttons / long-hour use) with 130 gf actuation force, 1M-cycle life, crisp click, and **over-travel** (0.5 mm pre-travel + ≥0.2 mm over-travel). Over-travel feels much nicer for rapid pressing or holding down (e.g., menu scrolling) and absorbs 3D-printed Z-axis tolerance errors far better than standard 0.25 mm tact switches.
   - **Soldering caution:** Unsealed switch---avoid flooding the leads with liquid flux so flux doesn't wick inside and cause flaky contacts.
-  - **Alternatives if revisiting later:** E-Switch `TL6100AF160QP` (160 gf) or `TL6100AF130QP` (130 gf) (~$0.99–$1.15 ea)..
+  - **Alternatives if revisiting later:** E-Switch `TL6100AF160QP` (160 gf) or `TL6100AF130QP` (130 gf) (~$0.99–$1.15 ea).
   - **3D-Printed Plunger / Enclosure Design:**
     - Use **captured 3D-printed plungers** (flanged cap dropped into case from inside).
     - **Centered contact nub:** The black push plate only protrudes **0.75 mm** above the 6.2×6.2 mm housing (7.45 mm total height). Add a **~2.0–2.5 mm diameter, ≥1.0 mm tall nub** on the underside of the plunger so it presses *only* the actuator and clears the housing through the full ~0.7 mm stroke.
@@ -91,7 +91,9 @@ All components will be hand-soldered, so they must be through-hole or larger foo
 
 Buttons and screen should be mounted to top of PCB, while everything else gets mounted to bottom. This is so that the buttons and screen are accessible through the 3D printed enclosure without being crowded by the other components. Admittedly, they will still need to avoid the through-hole solder pads of the other components coming up through the bottom of the PCB.
 
-Pin headers and standoffs: I plan to use these for the RTC and Arduino on the underside of the PCB, but not for the OLED screen on the top, so that the OLED is more or less on the same plane as the buttons. Hopefully a better user interface that way - not an awkward plane difference where the screen sticks out more than the buttons.
+Pin headers and standoffs: I plan to use `8.5 mm` Sullins female headers (`PPTC061LFBN-RC`, `PPTC081LFBN-RC`, `PPTC151LFBN-RC`) and `0.438"` (`11.13 mm`) Essentra `15TSP055` `#2-56` round nylon standoffs for the **RTC** (bottom), **Arduino Nano** (bottom, headers only), and **OLED** (top). Because the `7.45 mm` Panasonic `EVQ-P0D07K` switches + captured 3D-printed plungers put the top of the enclosure lid at `~13.5–14.0 mm` above the PCB, socketing the OLED (`8.50 mm` header + `2.54 mm` male spacer + `~3.1 mm` OLED = `~14.1 mm`) brings the screen glass nearly flush with the lid, clears the `2.95 mm` STEMMA QT connectors on the back of the OLED, prevents board flex, and makes the OLED swappable.
+
+RTC orientation: Mount the Adafruit 3013 RTC **flipped (IC-side facing the PCB, CR1220 battery holder facing outward)** so the battery holder clears the female header and standoffs and allows easy battery replacement without disassembly.
 
 
 

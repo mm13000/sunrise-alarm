@@ -44,6 +44,9 @@ I should open the downloaded library file in Altium, copy the component/footprin
 - **2D / 3D View Toggle (`2` / `3`):** Press `3` in the footprint or PCB editor to inspect in 3D (`Shift + Right-Click` to orbit). Use `Tools -> 3D Body Placement -> Align Face with Board` to snap a `.STEP` model flush with the PCB surface. Press `2` to return to 2D.
 - **Schematic Pin Orientation:** When placing pins in `.SchLib`, the small **white X** (electrical hot spot) at the end of the pin must point **outward** away from the component body.
 - **Pad vs. Pin Matching:** The pin **Designator** in `.SchLib` (`1`, `2`, `3`...) must match the pad **Designator** in `.PcbLib`. Always cross-check against the PDF datasheet before fabrication.
+- **Units (`Q`) & `100 Mil` Grid:** Press `Q` to toggle between `mm` and `mil`. In the `G` grid menu, select **`100 Mil`** for exact `2.54 mm` header pitch (do *not* use `2.500 mm`).
+- **Unplated Mounting Holes:** Use `Designator = 0`, uncheck `Plated`, set copper X/Y equal to the hole diameter, and add a silkscreen/mechanical keepout circle sized for the standoff/screw head (e.g., `6.0 mm` diameter for `#2-56` standoffs).
+- **Bundling 3D Hardware in Footprints:** Multiple 3D bodies (`.STEP` files and `Place -> Extruded 3D Body`) can be placed inside one footprint for accurate mechanical clearance checks and Onshape enclosure exports. Note that McMaster-Carr `.STEP` files often have their origin at the geometric center (requiring `Standoff Height = half length` or `Align Face with Board`).
 
 
 ## Arduino Nano pinout / reference
