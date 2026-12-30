@@ -54,7 +54,7 @@ All components will be hand-soldered, so they must be through-hole or larger foo
 | **Screen** | Generic 0.91" 128x32 OLED | [Adafruit 0.91" 128x32 OLED (4440)](https://www.adafruit.com/product/4440) | Both use SSD1306 driver; switching to Adafruit gives official 3D CAD models. |
 | **Buttons** | Standard two-pin push buttons | [Panasonic EVQ-P0D07K](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EVQ-P0D07K/503179) (DigiKey: `P10844S-ND`) | 130 gf, 1M cycles, 7.45mm tall, through-hole vertical snap-action w/ over-travel. Plan to buy pack of 10 (~$3). |
 | **MOSFET (PWM control)** | Likely IRLB8748 (by Infineon), 30V 78–92A | RFP30N06LE (by ON Semiconductor), 60V 30A | Already have both in kit; but the RFP30N06LE supports higher voltage (`docs/datasheets/RFP30N06LE.pdf`). |
-| **Barrel Jacks** | 2.1mm ID, 5.5mm OD | No change | Standard hobbyist low-voltage barrel connector; matches my current power supply and LED strip plugs. |
+| **Barrel Jacks** | 2.1mm ID, 5.5mm OD | Same Sky (formerly CUI Devices) `PJ-102AH` (DigiKey: `CP-102AH-ND`) | 2.0/2.1mm ID, 5.5mm OD through-hole solder barrel jack. |
 | **LED Power Supply** | 24V 1.5A output | No change | Of course this is always dependent on the LED strip being used. |
 | **Arduino Power Supply** | 5V USB-C | Single 12–24V supply via 9V regulator → Nano `VIN` | Eliminates separate USB-C power cable while keeping USB-C safe to plug in anytime for firmware updates. |
 | **9V Switching Regulator** | none | [XP Power RBT05W24S09](https://www.digikey.com/en/products/detail/xp-power/RBT05W24S09/26667108) (DigiKey: `1470-RBT05W24S09-ND`) | 11–36V in, 9V 500 mA out, 3-SIP through-hole, 10.2 mm tall, 96.5% eff, 7–14M hrs MTBF, continuous SCP (~$2.39). |
