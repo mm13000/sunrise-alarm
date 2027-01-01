@@ -18,9 +18,9 @@ Goal for this project is to implement a programmable light alarm, which graduall
 ## Next steps
 Move the project from a two-layer soldered protoboard (bulky, fragile) to a PCB (slimmer and sturdier) housed in a more refined 3D-printed case. Also move to Altium Designer (previously tried using EasyEDA desktop in projects offline mode).
 
-- Set up local Altium Designer project (`Sunrise_Alarm.PrjPcb`) and custom library files (`.SchLib` and `.PcbLib`).
-- Gather or create schematic symbols, PCB footprints, and 3D `.STEP` models for each component.
-- Create the circuit wiring schematic (`.SchDoc`).
+- [x] Set up local Altium Designer project (`sunrise_alarm.PrjPcb`) and custom library files (`.SchLib` and `.PcbLib`).
+- [x] Gather or create schematic symbols, PCB footprints, and 3D `.STEP` models for all components.
+- [ ] Create the circuit wiring schematic (`.SchDoc`).
 - Design the PCB layout (`.PcbDoc`). Goal is a compact board with an intuitive button layout and solid mechanical mounting for the barrel jacks, as well as mounting holes or mechanism for the 3D-printed case.
 - Export the PCB 3D `.STEP` model and design the 3D-printed enclosure around it.
 - Order PCB, solder components, test, etc.
@@ -51,9 +51,9 @@ All components will be hand-soldered, so they must be through-hole or larger foo
 | **LED Strip** | 24V input LED strip | No change | For reference, one past strip I bought (not the current one I have): 150 LEDs total, 30 LEDs/m, 5m long, 150 Lumens, 3000K, 12V power supply (the current strip uses 24V input). |
 | **Microcontroller** | Arduino Nano w/ ATmega328P (*not* "old bootloader") | No change | |
 | **Real-Time Clock (RTC)** | DS3231 w/ generic HW-084 board (LIR2032 battery) | [DS3231 w/ Adafruit 3013 board](https://www.adafruit.com/product/3013) (CR1220 battery) | Adafruit's board is significantly more compact than generic version. Yay! |
-| **Screen** | Generic 0.91" 128x32 OLED | [Adafruit 0.91" 128x32 OLED (4440)](https://www.adafruit.com/product/4440) | Both use SSD1306 driver; switching to Adafruit gives official 3D CAD models. |
+| **Screen** | Generic 0.91" 128x32 OLED | [Adafruit 0.91" 128x32 OLED (4440)](https://www.adafruit.com/product/4440) | Both use SSD1306 driver; official 3D CAD model. Verified pinout (`1–6`): `VIN, 3Vo, GND, Reset, SCL, SDA`. |
 | **Buttons** | Standard two-pin push buttons | [Panasonic EVQ-P0D07K](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EVQ-P0D07K/503179) (DigiKey: `P10844S-ND`) | 130 gf, 1M cycles, 7.45mm tall, through-hole vertical snap-action w/ over-travel. Plan to buy pack of 10 (~$3). |
-| **MOSFET (PWM control)** | Likely IRLB8748 (by Infineon), 30V 78–92A | RFP30N06LE (by ON Semiconductor), 60V 30A | Already have both in kit; but the RFP30N06LE supports higher voltage (`docs/datasheets/RFP30N06LE.pdf`). |
+| **MOSFET (PWM control)** | Likely IRLB8748 (by Infineon), 30V 78–92A | RFP30N06LE (by Fairchild/onsemi), 60V 30A | Already own; verified 5V logic-level (`rDS(ON) = 0.047 Ω @ 5V`, `~0.11 W` @ 1.5A, vertical TO-220). Obsolete on DigiKey. |
 | **Barrel Jacks** | 2.1mm ID, 5.5mm OD | Same Sky (formerly CUI Devices) `PJ-102AH` (DigiKey: `CP-102AH-ND`) | 2.0/2.1mm ID, 5.5mm OD through-hole solder barrel jack. |
 | **LED Power Supply** | 24V 1.5A output | No change | Of course this is always dependent on the LED strip being used. |
 | **Arduino Power Supply** | 5V USB-C | Single 12–24V supply via 9V regulator → Nano `VIN` | Eliminates separate USB-C power cable while keeping USB-C safe to plug in anytime for firmware updates. |

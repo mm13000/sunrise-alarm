@@ -41,6 +41,8 @@ I should open the downloaded library file in Altium, copy the component/footprin
 
 - **Importing SamacSys Zips Without "Library Loader":** SamacSys packages (often linked from Panasonic/Mouser) only put a `.epw` stub in the `Altium` folder, but include a raw EAGLE `.lbr` file inside `CircuitStudio` / `SOLIDWORKS PCB` and the 3D `.stp` inside `3D`. Use **File → Import Wizard → Eagle Projects and Libraries** to import the `.lbr` into temporary `.SchLib`/`.PcbLib` files, copy-paste into the centralized project libraries, and manually embed the `.stp` from `3D`.
 - **Preserving Octopart Specs on Custom Parts:** Even if a part in Altium's **Manufacturer Part Search** has a crossed-out chip icon ("No models added yet"), you can build your own `.SchLib`/`.PcbLib` component, then right-click the part in MPS → **Add Supplier Link and Parameters to `<Component>`** to attach its live Octopart specs, datasheet URL, and supplier/BOM links.
+- **Extracting `.IntLib` Files (DigiKey / Altium MPS):** Open the `.IntLib` in Altium and click **Extract Sources** (do *not* click *Install Library*) to unpack editable `.SchLib`/`.PcbLib` files. Copy the symbol and footprint into your centralized project libraries, re-link the footprint, and delete the temporary `.LibPkg`/`.IntLib`/extracted files.
+- **Creating Reusable Generic Templates (e.g., 1/4 W Resistors):** Copy a downloaded standard part into your project libraries, rename generically (`RES_TH_0.25W` / `RES_AXIAL_10.16MM`), set `Comment = =Value`, and strip part-specific MPNs and DigiKey/Mouser supplier links so your BOM doesn't call out the wrong value.
 
 ### Footprint & symbol creation
 - **Grid Shortcut (`G`):** Press `G` to change the snap grid. Use `2.54mm` (`100mil`) when placing standard header pads, and `0.1mm` for board outlines or metric features.
@@ -51,6 +53,9 @@ I should open the downloaded library file in Altium, copy the component/footprin
 - **Units (`Q`) & `100 Mil` Grid:** Press `Q` to toggle between `mm` and `mil`. In the `G` grid menu, select **`100 Mil`** for exact `2.54 mm` header pitch (do *not* use `2.500 mm`).
 - **Unplated Mounting Holes:** Use `Designator = 0`, uncheck `Plated`, set copper X/Y equal to the hole diameter, and add a silkscreen/mechanical keepout circle sized for the standoff/screw head (e.g., `6.0 mm` diameter for `#2-56` standoffs).
 - **Bundling 3D Hardware in Footprints:** Multiple 3D bodies (`.STEP` files and `Place -> Extruded 3D Body`) can be placed inside one footprint for accurate mechanical clearance checks and Onshape enclosure exports. Note that McMaster-Carr `.STEP` files often have their origin at the geometric center (requiring `Standoff Height = half length` or `Align Face with Board`).
+- **Cylinder 3D Bodies for Round Standoffs:** Use `Place → 3D Body` with **3D Model Type = `Cylinder`** (enter radius, height, `Standoff Height = 0 mm`) and snap directly to mounting hole centers—faster and cleaner than drawing circular extruded polygons.
+- **Plated vs. Unplated Holes & Solder/Paste Masks:** Keep electrical through-hole pads **Plated** (connects top/bottom copper and wicks solder) and mechanical mounting holes **unplated** (`Designator = 0`). Leave **Solder** (`Solder Mask Expansion`) and **Paste** (`Paste Mask Expansion`, automatically omitted on through-hole pads) at **Rule** (default).
+- **Never Shift Copper Pads to Match a Third-Party `.STEP`:** Community GrabCAD models (e.g., Arduino Nano) sometimes approximate row spacing. Always keep copper pads on exact physical dimensions (`600 mil` / `15.24 mm`) and center the `.STEP` symmetrically.
 
 
 ## Arduino Nano pinout / reference
